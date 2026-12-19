@@ -8,8 +8,6 @@ import {
   type ModelOption,
 } from "./core/ai/engine";
 import { getAcademicSystemPrompt, type AcademicMode } from "./core/academic/academic-prompts";
-import { extractDocumentText } from "./core/documents/import";
-import { exportTextToDocx } from "./core/documents/export";
 import {
   deleteDocumentRecord,
   getAllConversations,
@@ -311,6 +309,7 @@ export default function App() {
     setIsImporting(true);
     setNotice(`Membaca ${file.name} di browser...`);
     try {
+      const { extractDocumentText } = await import("./core/documents/import");
       const extracted = await extractDocumentText(file);
       const record: DocumentRecord = {
         id: makeId(),
@@ -351,6 +350,7 @@ export default function App() {
       return;
     }
     try {
+      const { exportTextToDocx } = await import("./core/documents/export");
       await exportTextToDocx(latestAssistantMessage.content, "Draf Academic AI Assistant");
       setNotice("Draf berhasil diekspor sebagai dokumen Word.");
     } catch (error) {
