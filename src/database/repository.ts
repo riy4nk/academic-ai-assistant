@@ -1,5 +1,7 @@
 import { academicDb, type ConversationRecord, type DocumentRecord } from "./db";
 
+export type { ConversationMessage, ConversationRecord, DocumentRecord } from "./db";
+
 export async function getAllConversations(): Promise<ConversationRecord[]> {
   return academicDb.conversations.orderBy("updatedAt").reverse().toArray();
 }
