@@ -163,36 +163,35 @@ export function formatCitation(work: CrossrefWork, style: CitationStyle, index =
   const title = work.title?.[0]?.trim() || "Judul tidak tersedia";
   const authors = work.author ?? [];
   const year = publicationYear(work);
-  const yearText = year ? String(year) : "n.d.";
   const journal = work["container-title"]?.[0]?.trim();
   const doiUrl = work.DOI ? `https://doi.org/${work.DOI}` : undefined;
 
   if (style === "ieee") {
     const authorText = ieeeAuthors(authors);
-    const parts = [
-      authorText ? `${authorText},` : "",
-      `"${title}," `,
-      journal ? `${journal}, ` : "",
-      work.volume ? `vol. ${work.volume}, ` : "",
-      work.issue ? `no. ${work.issue}, ` : "",
-      work.page ? `pp. ${work.page}, ` : "",
-      year ? `${year}, ` : "",
-      doiUrl ? `doi: ${work.DOI}.` : "",
-    ];
-    return `[${index}] ${parts.join("").replace(/\s+/g, " ").trim()}`;
+    const sourceParts = [
+      journal,
+      work.volume ? `vol. ${work.volume}` : "",
+      work.issue ? `no. ${work.issue}` : "",
+      work.page ? `pp. ${work.page}` : "",
+      year ? String(year) : "",
+      doiUrl ? `doi: ${work.DOI}` : "",
+    ].filter(Boolean);
+    const authorPrefix = authorText ? `${authorText}, ` : "";
+    return `[${index}] ${authorPrefix}"${title}," ${sourceParts.join(", ")}.`.trim();
   }
 
   const authorText = apaAuthors(authors);
   const dateText = year ? `(${year}).` : "(n.d.).";
-  const sourceText = [
+  const publicationParts = [
     journal,
-    work.volume ? work.volume : "",
-  ].filter(Boolean).join(", ");
-  const issueText = work.issue ? `(${work.issue})` : "";
-  const pageText = work.page ? `, ${work.page}` : "";
-  const publication = sourceText
-    ? ` ${sourceText}${issueText ? ` ${issueText}` : ""}${pageText}.`
-    : "";
+    work.volume
+      ? `${work.volume}${work.issue ? `(${work.issue})` : ""}`
+      : work.issue
+        ? `(${work.issue})`
+        : "",
+    work.page,
+  ].filter(Boolean);
+  const publication = publicationParts.length ? ` ${publicationParts.join(", ")}.` : "";
   return `${authorText ? `${authorText}. ` : ""}${dateText} ${title}.${publication}${doiUrl ? ` ${doiUrl}` : ""}`.trim();
 }
 
