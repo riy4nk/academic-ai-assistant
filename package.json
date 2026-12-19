@@ -1,7 +1,7 @@
 {
   "name": "academic-ai-assistant",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,6 +11,10 @@
   },
   "dependencies": {
     "@mlc-ai/web-llm": "^0.2.89",
+    "dexie": "^4.4.7",
+    "docx": "^9.17.0",
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
