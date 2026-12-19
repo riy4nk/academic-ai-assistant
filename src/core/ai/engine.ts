@@ -137,7 +137,6 @@ export async function streamChat(
     temperature: 0.55,
     top_p: 0.9,
     max_tokens: 1400,
-    enable_thinking: false,
   });
 
   for await (const chunk of stream as AsyncIterable<{
