@@ -442,7 +442,6 @@ export default function App() {
             </div>
             <div className="model-description">
               {selectedModel?.description ?? "Tidak ditemukan model yang cocok di konfigurasi WebLLM."}
-              {selectedModel?.vram ? ` Perkiraan kebutuhan VRAM: ${selectedModel.vram} MB.` : ""}
             </div>
             {(isLoadingModel || progress > 0) && (
               <div className="progress-area">
