@@ -9,6 +9,7 @@ A browser-first, open-source academic writing assistant for planning, drafting, 
 - **Local workspace:** IndexedDB stores conversation history and extracted document text in the current browser profile.
 - **Document analysis:** PDF.js reads text-based PDFs; Mammoth extracts text from DOCX files.
 - **Word export:** generated draft content can be exported to DOCX.
+- **Reference assistant:** search Crossref scholarly metadata without a third-party API key, verify registered DOIs, format APA 7/IEEE citations, and save references locally.
 - **Academic responsibility:** users must verify claims, quotations, methodology, and all references against original sources.
 
 ## Current implementation
@@ -22,6 +23,7 @@ A browser-first, open-source academic writing assistant for planning, drafting, 
 - PDF and DOCX text extraction in the browser.
 - Selected document text can be included as context in a chat.
 - Export the latest assistant response as a Word document.
+- Crossref metadata search, DOI lookup, APA 7/IEEE formatting, and a local saved-reference library.
 - No application-owned inference server or third-party AI API key.
 
 ## Requirements
@@ -62,7 +64,7 @@ The assistant is instructed not to invent authors, journal titles, publication d
 - Document context is currently limited to 24,000 characters per prompt; very long documents will be truncated.
 - PDF text extraction does not perform OCR on scanned pages.
 - DOCX extraction focuses on text and does not preserve the original layout or tables exactly.
-- Citation discovery and automatic source verification are not yet implemented.
+- Crossref lookup confirms only the presence of a DOI metadata record; it does not independently verify peer review, journal quality, or the truth of an article. The reference assistant currently searches Crossref records only.
 - WebGPU availability varies by device, operating system, browser, drivers, and secure-context configuration.
 
 ## Licenses
