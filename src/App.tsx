@@ -8,6 +8,7 @@ import {
   type ModelOption,
 } from "./core/ai/engine";
 import { getAcademicSystemPrompt, type AcademicMode } from "./core/academic/academic-prompts";
+import CitationWorkspace from "./components/citations/CitationWorkspace";
 import {
   deleteDocumentRecord,
   getAllConversations,
@@ -61,6 +62,7 @@ function conversationTitle(messages: ChatMessage[]): string {
 
 export default function App() {
   const [prompt, setPrompt] = useState("");
+  const [activeWorkspace, setActiveWorkspace] = useState<"chat" | "citations">("chat");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [mode, setMode] = useState<AcademicMode>("general");
   const [modelId, setModelId] = useState(modelOptions[0]?.id ?? "");
@@ -373,10 +375,11 @@ export default function App() {
         </button>
         <div className="nav-label">RUANG KERJA</div>
         <nav aria-label="Navigasi utama">
-          <button className={`nav-item ${mode === "general" ? "active" : ""}`} onClick={() => setMode("general")}>✦ Asisten akademik</button>
-          <button className={`nav-item ${mode === "thesis" ? "active" : ""}`} onClick={() => setMode("thesis")}>▤ Skripsi</button>
-          <button className={`nav-item ${mode === "proposal" ? "active" : ""}`} onClick={() => setMode("proposal")}>▧ Proposal penelitian</button>
-          <button className={`nav-item ${mode === "research" ? "active" : ""}`} onClick={() => setMode("research")}>⌕ Metodologi & riset</button>
+          <button className={`nav-item ${activeWorkspace === "chat" && mode === "general" ? "active" : ""}`} onClick={() => { setActiveWorkspace("chat"); setMode("general"); }}>✦ Asisten akademik</button>
+          <button className={`nav-item ${activeWorkspace === "chat" && mode === "thesis" ? "active" : ""}`} onClick={() => { setActiveWorkspace("chat"); setMode("thesis"); }}>▤ Skripsi</button>
+          <button className={`nav-item ${activeWorkspace === "chat" && mode === "proposal" ? "active" : ""}`} onClick={() => { setActiveWorkspace("chat"); setMode("proposal"); }}>▧ Proposal penelitian</button>
+          <button className={`nav-item ${activeWorkspace === "chat" && mode === "research" ? "active" : ""}`} onClick={() => { setActiveWorkspace("chat"); setMode("research"); }}>⌕ Metodologi & riset</button>
+          <button className={`nav-item ${activeWorkspace === "citations" ? "active" : ""}`} onClick={() => setActiveWorkspace("citations")}>≡ Referensi & sitasi</button>
         </nav>
         <div className="nav-label history-heading">RIWAYAT LOKAL</div>
         <div className="history-list">
@@ -414,6 +417,7 @@ export default function App() {
         </header>
 
         <div className="content">
+          {activeWorkspace === "citations" ? <CitationWorkspace /> : <>
           <section className="model-panel" aria-label="Pengaturan model AI">
             <div className="model-controls">
               <label className="model-select-label" htmlFor="model-select">MODEL AI</label>
@@ -570,6 +574,7 @@ export default function App() {
           </section>
           <div className="notice" role="status">{notice}</div>
           <p className="integrity-note">AI dapat keliru. Jangan gunakan referensi, kutipan, atau data penelitian sebelum diverifikasi dari sumber asli. File dan riwayat disimpan di penyimpanan browser ini.</p>
+          </>}
         </div>
       </section>
     </main>
