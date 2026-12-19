@@ -1,6 +1,11 @@
-import { academicDb, type ConversationRecord, type DocumentRecord } from "./db";
+import { academicDb, type ConversationRecord, type DocumentRecord, type SavedReferenceRecord } from "./db";
 
-export type { ConversationMessage, ConversationRecord, DocumentRecord } from "./db";
+export type {
+  ConversationMessage,
+  ConversationRecord,
+  DocumentRecord,
+  SavedReferenceRecord,
+} from "./db";
 
 export async function getAllConversations(): Promise<ConversationRecord[]> {
   return academicDb.conversations.orderBy("updatedAt").reverse().toArray();
@@ -24,4 +29,16 @@ export async function saveDocument(record: DocumentRecord): Promise<void> {
 
 export async function deleteDocumentRecord(id: string): Promise<void> {
   await academicDb.documents.delete(id);
+}
+
+export async function getAllReferences(): Promise<SavedReferenceRecord[]> {
+  return academicDb.references.orderBy("addedAt").reverse().toArray();
+}
+
+export async function saveReference(record: SavedReferenceRecord): Promise<void> {
+  await academicDb.references.put(record);
+}
+
+export async function deleteReference(id: string): Promise<void> {
+  await academicDb.references.delete(id);
 }
