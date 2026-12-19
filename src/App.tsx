@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import {
   checkWebGPUAvailability,
   getModelOptions,
@@ -280,7 +280,7 @@ export default function App() {
     setNotice(loadedModelId ? "Percakapan baru. Model tetap siap digunakan." : "Percakapan baru. Muat model untuk memulai.");
   }
 
-  async function handleFileSelection(event: React.ChangeEvent<HTMLInputElement>) {
+  async function handleFileSelection(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
