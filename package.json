@@ -1,7 +1,7 @@
 {
   "name": "academic-ai-assistant",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,7 @@
     "typecheck": "tsc -b --pretty"
   },
   "dependencies": {
-    "@mlc-ai/web-llm": "^0.2.79",
+    "@mlc-ai/web-llm": "^0.2.89",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
