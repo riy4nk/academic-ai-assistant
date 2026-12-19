@@ -23,15 +23,36 @@ export interface DocumentRecord {
   createdAt: number;
 }
 
+export interface SavedReferenceRecord {
+  id: string;
+  doi: string;
+  title: string;
+  authors: { given?: string; family?: string }[];
+  year?: number;
+  journal?: string;
+  volume?: string;
+  issue?: string;
+  page?: string;
+  publisher?: string;
+  url?: string;
+  addedAt: number;
+}
+
 class AcademicDatabase extends Dexie {
   conversations!: Table<ConversationRecord, string>;
   documents!: Table<DocumentRecord, string>;
+  references!: Table<SavedReferenceRecord, string>;
 
   constructor() {
     super("academic-ai-assistant");
     this.version(1).stores({
       conversations: "id, updatedAt",
       documents: "id, createdAt, name",
+    });
+    this.version(2).stores({
+      conversations: "id, updatedAt",
+      documents: "id, createdAt, name",
+      references: "id, doi, title, addedAt",
     });
   }
 }
