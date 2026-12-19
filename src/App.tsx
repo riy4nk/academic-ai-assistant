@@ -223,8 +223,14 @@ export default function App() {
     ];
 
     let completedText = "";
+    let persistenceAvailable = true;
     try {
       await persistConversation(conversationId, nextMessages);
+    } catch {
+      persistenceAvailable = false;
+    }
+
+    try {
       await streamChat(history, (token) => {
         completedText += token;
         setMessages((current) =>
@@ -238,8 +244,18 @@ export default function App() {
 
       const finishedMessages = [...nextMessages, { ...assistantMessage, content: completedText }];
       setMessages(finishedMessages);
-      await persistConversation(conversationId, finishedMessages);
-      setNotice("Jawaban selesai dan percakapan tersimpan di perangkat ini.");
+      if (persistenceAvailable) {
+        try {
+          await persistConversation(conversationId, finishedMessages);
+        } catch {
+          persistenceAvailable = false;
+        }
+      }
+      setNotice(
+        persistenceAvailable
+          ? "Jawaban selesai dan percakapan tersimpan di perangkat ini."
+          : "Jawaban selesai, tetapi penyimpanan riwayat browser tidak tersedia.",
+      );
     } catch (error) {
       const failedMessages = [
         ...nextMessages,
@@ -251,10 +267,12 @@ export default function App() {
         },
       ];
       setMessages(failedMessages);
-      try {
-        await persistConversation(conversationId, failedMessages);
-      } catch {
-        // Keep the visible result even when local persistence is unavailable.
+      if (persistenceAvailable) {
+        try {
+          await persistConversation(conversationId, failedMessages);
+        } catch {
+          persistenceAvailable = false;
+        }
       }
       setNotice("Proses generasi mengalami kendala. Periksa perangkat atau pilih model yang lebih kecil.");
     } finally {
