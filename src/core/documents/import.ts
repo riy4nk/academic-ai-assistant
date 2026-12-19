@@ -37,7 +37,7 @@ async function extractPdf(file: File): Promise<ExtractedDocument> {
     }
     return limitText(pageTexts.join("\n\n"));
   } finally {
-    await pdf.destroy();
+    await loadingTask.destroy();
   }
 }
 
