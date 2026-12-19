@@ -1,8 +1,3 @@
-import {
-  CreateWebWorkerMLCEngine,
-  prebuiltAppConfig,
-} from "@mlc-ai/web-llm";
-
 export type ChatTurn = {
   role: "system" | "user" | "assistant";
   content: string;
@@ -12,12 +7,13 @@ export type ModelOption = {
   id: string;
   label: string;
   description: string;
-  vram?: number;
 };
 
 type ProgressCallback = (progress: number, text: string) => void;
+type WebLLMModule = typeof import("@mlc-ai/web-llm");
+type WebLLMEngine = Awaited<ReturnType<WebLLMModule["CreateWebWorkerMLCEngine"]>>;
 
-const preferredModels = [
+const preferredModels: ModelOption[] = [
   {
     id: "Qwen3.5-0.8B-q4f16_1-MLC",
     label: "Qwen 3.5 · 0.8B · Hemat",
@@ -36,24 +32,8 @@ const preferredModels = [
 ];
 
 export function getModelOptions(): ModelOption[] {
-  const available = new Map(
-    prebuiltAppConfig.model_list.map((model) => [model.model_id, model]),
-  );
-
-  return preferredModels
-    .filter((candidate) => available.has(candidate.id))
-    .map((candidate) => {
-      const record = available.get(candidate.id);
-      return {
-        ...candidate,
-        vram: record?.vram_required_MB
-          ? Math.round(record.vram_required_MB)
-          : undefined,
-      };
-    });
+  return preferredModels.map((model) => ({ ...model }));
 }
-
-type WebLLMEngine = Awaited<ReturnType<typeof CreateWebWorkerMLCEngine>>;
 
 let engine: WebLLMEngine | null = null;
 let engineWorker: Worker | null = null;
@@ -103,6 +83,7 @@ export async function loadModel(
   );
 
   try {
+    const { CreateWebWorkerMLCEngine } = await import("@mlc-ai/web-llm");
     const nextEngine = await CreateWebWorkerMLCEngine(
       worker,
       modelId,
