@@ -52,7 +52,31 @@ function makeId(): string {
 }
 
 function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : "Terjadi kesalahan yang tidak diketahui.";
+  if (error instanceof Error) {
+    return error.message || error.name || "Kesalahan JavaScript tanpa pesan.";
+  }
+
+  if (typeof error === "string" && error.trim()) return error;
+
+  if (error && typeof error === "object") {
+    const details = error as { message?: unknown; reason?: unknown; error?: unknown; name?: unknown; type?: unknown };
+    for (const value of [details.message, details.reason, details.error]) {
+      if (typeof value === "string" && value.trim()) return value;
+      if (value instanceof Error && value.message) return value.message;
+    }
+    const label = typeof details.name === "string" ? details.name : details.type;
+    try {
+      const serialized = JSON.stringify(error);
+      if (serialized && serialized !== "{}") return `${typeof label === "string" ? `${label}: ` : ""}${serialized}`;
+    } catch {
+      // Fall through to a safe string representation.
+    }
+  }
+
+  const fallback = String(error);
+  return fallback && fallback !== "[object Object]"
+    ? fallback
+    : "Kesalahan tidak membawa detail. Periksa konsol browser untuk informasi teknis.";
 }
 
 function conversationTitle(messages: ChatMessage[]): string {
